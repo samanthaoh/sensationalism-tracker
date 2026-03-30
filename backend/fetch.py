@@ -1,6 +1,6 @@
 import requests
-
-API_KEY = "433836321fa74795852b0c1e40bd97e9"
+import os
+API_KEY = os.getenv("NEWS_API_KEY")
 
 SOURCES = {
     "bbc-news": "BBC News",

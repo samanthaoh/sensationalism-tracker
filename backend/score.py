@@ -3,19 +3,18 @@ from transformers import pipeline
 # loads once when the server starts — takes ~30 seconds first time
 classifier = pipeline(
     "text-classification",
-    model="j-hartmann/emotion-english-distilroberta-base",
-    top_k=None
+    model="distilbert-base-uncased-finetuned-sst-2-english",
 )
 
 SENSATIONAL_EMOTIONS = {"fear", "anger", "disgust", "surprise"}
 
 def score_headline(headline):
-    results = classifier(headline)[0]
-    score = 0
-    for item in results:
-        if item["label"].lower() in SENSATIONAL_EMOTIONS:
-            score += item["score"]
-    return round(score * 10, 2)  # 0–10 scale
+    result = classifier(headline)[0]
+    # SST-2 returns POSITIVE or NEGATIVE sentiment
+    # NEGATIVE sentiment = more sensational
+    if result["label"] == "NEGATIVE":
+        return round(result["score"] * 10, 2)
+    return round((1 - result["score"]) * 10, 2)
 
 def score_source(headlines):
     if not headlines:

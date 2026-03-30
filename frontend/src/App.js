@@ -52,7 +52,7 @@ export default function App() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/leaderboard")
+    fetch(process.env.REACT_APP_API_URL || "http://127.0.0.1:8000/leaderboard")
       .then((res) => res.json())
       .then((json) => {
         setData(json);

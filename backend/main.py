@@ -28,3 +28,7 @@ def leaderboard():
             "headlines": scored_headlines
         })
     return sorted(results, key=lambda x: x["avg_score"], reverse=True)
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=10000)
